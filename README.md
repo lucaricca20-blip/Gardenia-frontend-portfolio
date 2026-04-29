@@ -1,59 +1,42 @@
-# GardeniaFrontend
+# Gardenia_Frontend
+Frontend dell'applicazione **Gardenia**, un e-commerce per la vendita di piante, articoli da giardinaggio e arredo da giardino.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.2.
+## Tecnologie utilizzate
+- Angular 21
+- Angular Material
+- TypeScript
+- RxJS
+- Angular SSR (Server Side Rendering)
+- Git
 
-## Development server
+## Descrizione
+Gardenia è un progetto sviluppato in team da 5 persone nell'ambito di un percorso formativo presso Betacom Group.
+Il frontend consuma le API REST esposte dal backend Spring Boot (repository separata).
 
-To start a local development server, run:
+Le funzionalità principali includono:
+- Catalogo prodotti con filtro per categoria e sottocategoria
+- Dettaglio prodotto con immagini e prodotti suggeriti
+- Registrazione e login utente con conferma via email
+- Reset password tramite link email
+- Carrello e checkout
+- Wishlist
+- Gestione profilo, indirizzi e storico ordini
+- Pannello amministratore (accesso protetto da guard)
 
-```bash
+## Avvio del progetto
+
+**Prerequisiti:** Node.js, npm, Angular CLI. Il backend deve essere in esecuzione su `http://localhost:8080`.
+
+```cmd
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+L'applicazione sarà disponibile su `http://localhost:4200`.
 
-## Code scaffolding
+## Produzione
+Gli URL del backend sono attualmente hardcoded come `http://localhost:8080` nei service.
+Prima di un deploy in produzione è necessario sostituirli con l'URL reale del server.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Backend
+Il backend del progetto è disponibile qui: [Gardenia-backend-portfolio](https://github.com/lucaricca20-blip/Gardenia-backend-portfolio.git)
