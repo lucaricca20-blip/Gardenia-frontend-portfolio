@@ -1,0 +1,107 @@
+<div class="checkout-container">
+  <div class="checkout-header">
+    <h2>Secure Checkout</h2>
+    <p>Complete your order by entering the details below.</p>
+  </div>
+
+  <div class="checkout-content">
+    <div class="form-section">
+      <h3>Shipping Details</h3>
+      <div class="form-group">
+        <input type="text" placeholder="Full Name" class="input-field" />
+      </div>
+      <div class="form-group">
+        <input type="text" placeholder="Address (Street and Number)" class="input-field" />
+      </div>
+      <div class="form-group row">
+        <input type="text" placeholder="City" class="input-field half" />
+        <input type="text" placeholder="ZIP Code" class="input-field half" />
+      </div>
+
+      <h3 class="mt-30">Payment Method</h3>
+      <div class="payment-methods">
+        <button
+          class="payment-btn"
+          [class.active]="metodoScelto === 'carta'"
+          (click)="impostaMetodo('carta')"
+        >
+          <mat-icon>credit_card</mat-icon> Credit Card
+        </button>
+        <button
+          class="payment-btn"
+          [class.active]="metodoScelto === 'paypal'"
+          (click)="impostaMetodo('paypal')"
+        >
+          <mat-icon>account_balance_wallet</mat-icon> PayPal
+        </button>
+      </div>
+
+      <div class="card-details" *ngIf="metodoScelto === 'carta'">
+        <div class="form-group">
+          <input type="text" placeholder="Card Number" class="input-field" />
+        </div>
+        <div class="form-group row">
+          <input type="text" placeholder="Expiry (MM/YY)" class="input-field half" />
+          <input type="text" placeholder="CVV" class="input-field half" />
+        </div>
+      </div>
+
+      <div class="paypal-details" *ngIf="metodoScelto === 'paypal'">
+        <p>You will be redirected to PayPal's website to complete the payment securely.</p>
+      </div>
+    </div>
+
+    <div class="summary-section">
+      <h3>Order Summary</h3>
+
+      <div class="summary-item">
+        <span>Subtotal</span>
+        <span>{{ subtotale | currency: 'EUR' }}</span>
+      </div>
+      
+      <div class="summary-item">
+        <span>Shipping</span>
+        <span class="free" *ngIf="shippingCost() === 0">Free</span>
+        <span *ngIf="shippingCost() > 0">{{ shippingCost() | currency: 'EUR' }}</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="summary-item total">
+        <span>Total</span>
+        <span>{{ totale | currency: 'EUR' }}</span>
+      </div>
+
+      <button
+        mat-flat-button
+        class="pay-btn"
+        (click)="completaAcquisto()"
+        [disabled]="loading() || items.length === 0"
+      >
+        @if (loading()) {
+          <mat-spinner
+            diameter="20"
+            style="margin-right: 8px; display: inline-block; vertical-align: middle"
+          ></mat-spinner>
+          Processing...
+        } @else {
+          Confirm and Pay
+        }
+      </button>
+
+      <div class="secure-badge">
+        <mat-icon style="vertical-align: middle; margin-right: 5px;">lock</mat-icon> 
+        Encrypted and secure payment
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="custom-alert" 
+     [class.active]="showToast()" 
+     [class.error-theme]="isError()" 
+     [class.success-theme]="!isError()">
+  <div class="alert-body">
+    <p style="margin: 0;">{{ toastMessage() }}</p>
+  </div>
+</div>
